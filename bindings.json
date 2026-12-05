@@ -1,0 +1,68 @@
+{
+  "symbols": {},
+  "glue": {
+    "glslang_shader_t": {
+      "methods": [
+        "pointer",
+        "fromPointer"
+      ]
+    },
+    "glslang_program_t": {
+      "methods": [
+        "pointer",
+        "fromPointer"
+      ]
+    },
+    "glslang_mapper_t": {
+      "methods": [
+        "pointer",
+        "fromPointer"
+      ]
+    },
+    "glslang_resolver_t": {
+      "methods": [
+        "pointer",
+        "fromPointer"
+      ]
+    },
+    "glslang_resource_t": {
+      "methods": [
+        "__construct"
+      ],
+      "forwards": "zero-init, as C's {0}: builds the nested glslang_limits_t; the struct's anonymous union is its one field max_dual_source_draw_buffers_ext"
+    },
+    "glslang_input_t": {
+      "methods": [
+        "__construct"
+      ],
+      "forwards": "zero-init, as C's {0}: builds the nested glsl_include_callbacks_t"
+    }
+  },
+  "helpers": {
+    "marshal": [
+      "phpglslang_bindings",
+      "phpglslang_include_result",
+      "phpglslang_live_ptr",
+      "phpglslang_program_shaders",
+      "phpglslang_program_stage",
+      "phpglslang_program_link_ok"
+    ],
+    "translate": []
+  },
+  "sites": {
+    "glslang-null-handle": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullHandleTest.php"},
+    "glslang-program-shader-deleted": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/ShaderDeletedTest.php"},
+    "glslang-program-stage": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/StageTest.php"},
+    "glslang-resource-null": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/ResourceNullTest.php"},
+    "glslang-binding-count": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
+    "glslang-source-text-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LengthTest.php"},
+    "glslang-include-header-name": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/IncludeTest.php"},
+    "glslang-include-length": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/IncludeTest.php"},
+    "glslang-program-link-failed": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/LinkFailedTest.php"}
+  },
+  "typemap": {
+    "int*": [
+      "string"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+# Log
+
+## 2026-12-03
+
+* Bundle created with ext-glslang 0.11.0: all 43 functions of glslang 15.1.0's C API (`glslang_c_interface.h`, `resource_limits_c.h`), the floor Ubuntu 24.04 and Debian Trixie ship; 118 constants, the 14 `GLSLANG_*_COUNT` sentinels left out. Built on Homebrew PHP 8.4 NTS and ZTS against glslang 16.5.0; the README example's SPIR-V passes `spirv-val --target-env vulkan1.2`. [bindings](api/bindings.md), [handles](architecture/handles.md), [structs](architecture/structs.md), [build](runbooks/build.md).
+* **Kept pointers**: `glslang_shader_create` keeps `&input->code` and `glslang_shader_set_preamble` its string; each shader gets binding-owned data until `glslang_shader_delete`. A program keeps its shaders: their serials and stages are recorded at `glslang_program_add_shader`.
+* **Refusals**, each with a probe in `tests/Probes`: `glslang-null-handle`, `glslang-program-shader-deleted`, `glslang-program-stage`, `glslang-resource-null`, `glslang-binding-count`, `glslang-source-text-length`, `glslang-include-header-name`, `glslang-include-length`. Pass through, probed: a resolver whose program was deleted, a shader stage outside `glslang_stage_t` at create, no `glslang_initialize_process()`, an include result with null data.
+* **Refusal `glslang-program-link-failed`**: the stage calls (source text and file, generation, resolver create) are refused once a program's first link failed, as glslangValidator (`StandAlone.cpp`) and shaderc (`compiler.cc`) never generate after one. Two ES shaders of one stage, or ES mixed with non-ES, stop `TProgram::linkStage` before it fills that stage's intermediate; probed, all five calls crash without the check. glslang links a program once, so the first link's answer is kept. [handles](architecture/handles.md).
+* **Linking**: glslang has no pkg-config file of its own; the prefix is found by `build_info.h`. Debian's static archives link with SPIRV-Tools-opt, SPIRV-Tools and the C++ runtime; the module exports `get_module` only.
+* **Probe children** run with `-n` and ext-glslang alone, as ext-vulkan's: under the full ini of a PHP loading some forty extensions, faulting children spun instead of dying.
+* **Not run on Linux yet**: Mac only. CI builds and loads on ubuntu-24.04 and macos-15.

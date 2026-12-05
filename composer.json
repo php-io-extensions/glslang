@@ -1,0 +1,73 @@
+{
+    "name": "php-io-extensions/glslang",
+    "type": "php-ext",
+    "description": "1:1 PHP bindings of glslang's C API: GLSL and HLSL compiled to SPIR-V",
+    "keywords": [
+        "glslang",
+        "glsl",
+        "hlsl",
+        "spir-v",
+        "shader",
+        "php-ext"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Project Saturn Studios, LLC",
+            "email": "info@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        },
+        "venusian": {
+            "system": {
+                "apt": {
+                    "build": [
+                        "glslang-dev",
+                        "spirv-tools"
+                    ]
+                },
+                "brew": {
+                    "build": [
+                        "glslang"
+                    ]
+                }
+            }
+        }
+    },
+    "php-ext": {
+        "extension-name": "glslang",
+        "priority": 30,
+        "support-zts": true,
+        "support-nts": true,
+        "os-families": [
+            "linux",
+            "darwin"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-glslang",
+                "description": "Enable the glslang extension",
+                "needs-value": false
+            },
+            {
+                "name": "with-glslang-dir",
+                "description": "The prefix glslang is installed under, when not /opt/homebrew, /usr/local or /usr",
+                "needs-value": true
+            }
+        ]
+    }
+}
